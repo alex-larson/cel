@@ -1,0 +1,11 @@
+services:
+  weather-tracker:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/data
+    environment:
+      - CONTACT_EMAIL=${CONTACT_EMAIL}
+      - POLL_INTERVAL_MINUTES=${POLL_INTERVAL_MINUTES:-60}
+      - DB_PATH=/data/weather.db
